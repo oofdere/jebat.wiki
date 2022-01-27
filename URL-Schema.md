@@ -130,5 +130,14 @@ Finally, if we decide to add comments to other resources, like albums or user pr
 
 If you're using different blueprints, you can literally just copy and paste the routes (or more likely, mount the comments blueprint under whatever you want comments for) and you're done.
 
+## Upload
+The schema for an upload page would be simply `/upload`. Why?
+
+Well, imagine we had an upload page that had the ability to upload multiple images with the same metadata or add images to albums. This page would itself make requests to other endpoints on the site. For each image upload, it would hit `/image/add`, and get back the `[image_id]`. That `[image_id]` can then be passed into the endpoint to add the image to an album.
+
+For metadata, you could start the image upload (`/image/add`) and then edit the metadata, which when you save would post to `/image/[image_id]/edit` for all the images that have already been uploaded. (for the images that haven't started uploading, this info can just be included in the request to `/image/add`)
+
+Maybe the user drags the wrong folder into the upload page and realizes after 100 images upload. No problem, cancelling can just hit the `/image/[image_id]/delete` endpoint for each image, since the [image_id] of every image has been sent to the browser as the uploads occured.
+
 # In conclusion
 Please use sane URLs. Please no `/album_add`.
