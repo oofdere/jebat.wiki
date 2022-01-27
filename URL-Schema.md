@@ -55,7 +55,7 @@ def view_image(album_id, image_hash)
     return something
 ```
 
-Note that the route starts with `/` instead of `/album`. This is because we're in a blueprint, which would be mounted under `/album`. Since the routes are namespaced in different files, you can use reasonable names for them, like `view_image` or `delete` without worrying about conflicting with other resources.
+Note that the route starts with `/` instead of `/album`. This is because we're in a [blueprint](https://github.com/oofdere/jebat/wiki/Blueprints!-Use-them), which would be mounted under `/album`. Since the routes are namespaced in different files, you can use reasonable names for them, like `view_image` or `delete` without worrying about conflicting with other resources.
 
 Blueprints are mounted as follows:
 
