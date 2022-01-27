@@ -119,5 +119,16 @@ What would this look like with the schema outlined in this page?
 
 Since the `view` verb is implied, the route for listing all the comments for an image would be this simple. What's the difference between this path and the one that came just before it? It's a part of a standard schema, so it's clear to anyone who's read this document how to view a particular comment, or how to add a new one.
 
+Finally, if we decide to add comments to other resources, like albums or user profiles, we could reuse the same schema to do so:
+
+```
+/user/[identifier]/comment/add
+/user/[identifier]/comment/[identifier]
+/user/[identifier]/comment/[identifier]/edit
+/user/[identifier]/comment/[identifier]/delete
+```
+
+If you're using different blueprints, you can literally just copy and paste the routes (or more likely, mount the comments blueprint under whatever you want comments for) and you're done.
+
 # In conclusion
 Please use sane URLs. Please no `/album_add`.
