@@ -1,6 +1,6 @@
 # Don't forget to:
  - Use a branch or fork when making changes.
- - Make sure you're up-to-date with either the `main` or ideally the `refactor` branch, and pull from the branch you're basing your edits from regularly. Go through steps 2-
+ - Make sure you're up-to-date with either the `main` or ideally the `refactor` branch, and pull from the branch you're basing your edits from regularly. Go through steps 2-7 every time you pull.
  - Write descriptive commit titles.
  - Make reasonable commits. Don't commit a whole feature in one go and don't make a commit every time you change one line. Think of commits as the undo functionality; if you've done enough work that you'd like to be able to come back to it, commit it.
  - Push often, so people can look at your changes.
