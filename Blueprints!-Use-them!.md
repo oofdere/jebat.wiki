@@ -249,3 +249,4 @@ album.add_image(album_id, image_hash)
 ## Things to note
  - **Do not do `from app import *` in your blueprints.** This will lead to a circular import, which will stop the application from working.
  - When using `url_for()`, you need to use the namespace as well. So `url_for('add_image_to_album')` would become `url_for('album.add_image')`
+ - When using blueprints, base your branch on `refactor`, if possible, until it's [merged into main](https://github.com/oofdere/jebat/pull/35)
