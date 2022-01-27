@@ -10,5 +10,6 @@ Backend:
  - [Flask-WTF](https://flask-wtf.readthedocs.io/en/1.0.x/)
 
 Frontend:
+ - [picocss](https://picocss.com/docs/)
  - [htmx](https://htmx.org/docs/)
  - [hyperscript](https://hyperscript.org/docs/)
