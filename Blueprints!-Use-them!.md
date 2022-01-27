@@ -186,12 +186,6 @@ def view_image_in_album(album_id, image_hash):
 ```
 
 We could implement the same schema while making the function names much saner as follows:
-```py
-# file: app.py
-import album, image
-app.register_blueprint(album.blueprint, url_prefix='/album')
-app.register_blueprint(image.blueprint, url_prefix='/image')
-```
 
 ```py
 # file: image.py
@@ -217,24 +211,31 @@ from flask import Blueprint
 blueprint = Blueprint('album', __name__, template_folder="templates/album")
 
 # /album/add
-@app.route("add", methods=["POST"])
+@blueprint.route("add", methods=["POST"])
 def add():
     # ...
 
 # /album/[identifier]/add/[identifier]
-@app.route("<int:album_id>/add/<str:image_hash>", methods=["POST"])
+@blueprint.route("<int:album_id>/add/<str:image_hash>", methods=["POST"])
 def add_image(album_id, image_hash):
     # ...
 
 # /album/[identifier]
-@app.route("<int:album_id>")
+@blueprint.route("<int:album_id>")
 def view(album_id):
     # ...
 
 # /album/[identifier]/[image_identifier]
-@app.route("<int:album_id>/<str:image_hash>")
+@blueprint.route("<int:album_id>/<str:image_hash>")
 def view_image(album_id):
     # ...
+```
+
+```py
+# file: app.py
+import album, image
+app.register_blueprint(album.blueprint, url_prefix='/album')
+app.register_blueprint(image.blueprint, url_prefix='/image')
 ```
 
 If we want to call these functions from elsewhere in the application, we just use the namespace:
