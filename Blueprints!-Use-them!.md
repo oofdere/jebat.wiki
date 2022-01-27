@@ -150,7 +150,7 @@ app.register_blueprint(upload.blueprint, url_prefix='/upload')
 ```
 
 ## URL Prefixes
-Let's say you're following the JEBAT [URL schema]() for images and albums without blueprints:
+Let's say you're following the JEBAT [URL schema](https://github.com/oofdere/jebat/wiki/URL-Schema) for images and albums without blueprints:
 ```py
 # /image/add
 @app.route("/image/add", methods=["POST"])
